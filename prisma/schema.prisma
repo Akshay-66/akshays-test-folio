@@ -1,0 +1,31 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model PlacementLog {
+  id        Int      @id @default(autoincrement())
+  company   String
+  status    String
+  notes     String?
+  createdAt DateTime @default(now())
+}
+
+model Project {
+  id          Int      @id @default(autoincrement())
+  title       String
+  type        String // 'solo', 'vibe_coded', 'ai'
+  description String
+  url         String?
+}
+
+model Progress {
+  id       Int      @id @default(autoincrement())
+  category String   // 'habit', 'learning', 'placement'
+  title    String
+  status   String   // 'ongoing', 'completed', 'planned'
+}
